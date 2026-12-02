@@ -152,4 +152,19 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
     window.addEventListener('resize', function () { if (window.innerWidth > 760) closeMenu(); });
   }
+  /* website samples dialog ("What you'll get") */
+  var samples = document.getElementById('samples');
+  if (samples && samples.showModal) {
+    document.querySelectorAll('[data-samples-open]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        samples.showModal();
+        document.documentElement.classList.add('samples-lock');
+        samples.scrollTop = 0;
+      });
+    });
+    samples.addEventListener('close', function () { document.documentElement.classList.remove('samples-lock'); });
+    samples.addEventListener('click', function (e) { if (e.target === samples) samples.close(); });
+  } else {
+    document.querySelectorAll('[data-samples-open]').forEach(function (b) { b.hidden = true; });
+  }
 })();

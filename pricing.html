@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home/styles.css?v=19">
+  <link rel="stylesheet" href="home/styles.css?v=25">
   <link rel="stylesheet" href="home/pages.css?v=3">
 </head>
 <body>
@@ -76,7 +76,10 @@
             <li>Tap-to-call, text and Google review flow</li>
             <li>You own the domain and the files</li>
           </ul>
-          <a class="btn btn--line" href="https://cal.com/israel-colburn-y2vr3o/iscale-intro-call" target="_blank" rel="noopener">Book a call</a>
+          <div class="tier__actions">
+            <button class="btn btn--line tier__samples" type="button" data-samples-open aria-haspopup="dialog">What you'll get<span aria-hidden="true">&nbsp;&rarr;</span></button>
+            <a class="btn btn--line" href="https://cal.com/israel-colburn-y2vr3o/iscale-intro-call" target="_blank" rel="noopener">Book a call</a>
+          </div>
         </article>
 
         <article class="tier tier--best reveal">
@@ -188,6 +191,69 @@
     <p class="foot__copy mono">&copy; <span data-year>2026</span> iScale Marketing &middot; <a href="mailto:iscalemarketing@gmail.com">iscalemarketing@gmail.com</a></p>
   </footer>
 
-  <script src="home/main.js?v=5" defer></script>
+  <dialog class="samples" id="samples" aria-labelledby="samplesTitle">
+    <div class="samples__in">
+      <header class="samples__head">
+        <div>
+          <p class="mono samples__kicker">Website &middot; $1,500 one time</p>
+          <h2 class="display" id="samplesTitle">What you'll <em>get.</em></h2>
+        </div>
+        <form method="dialog"><button class="samples__x" aria-label="Close">Close<span aria-hidden="true">&nbsp;&times;</span></button></form>
+      </header>
+      <p class="samples__lede">A homepage designed from scratch for your business, not a template with your logo dropped in. Here are four we've designed for salons, a med spa and a mobile detailer. Each one is a full working page, so open it and scroll.</p>
+      <ul class="samples__grid">
+        <li>
+          <a class="sample" href="work/vivian-hair-studio/index.html" target="_blank" rel="noopener">
+            <span class="sample__shot"><img src="assets/img/sample-vivian-hair-studio.jpg" width="1200" height="750" alt="Vivian Hair Studio sample homepage, a gold script wordmark over a portrait" loading="lazy"></span>
+            <span class="sample__tag mono">Hair studio</span>
+            <span class="sample__name">Vivian Hair Studio</span>
+            <span class="sample__note">Dark espresso and gold foil, with a script wordmark that writes itself in.</span>
+            <span class="sample__open mono">Open the page<span aria-hidden="true">&nbsp;&#8599;</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="sample" href="work/the-colette/index.html" target="_blank" rel="noopener">
+            <span class="sample__shot"><img src="assets/img/sample-the-colette.jpg" width="1200" height="750" alt="The Colette sample homepage, a large serif wordmark over a black and white photo" loading="lazy"></span>
+            <span class="sample__tag mono">Private hair studio</span>
+            <span class="sample__name">The Colette</span>
+            <span class="sample__note">A bone and black editorial page with a wordmark that shifts over the photo.</span>
+            <span class="sample__open mono">Open the page<span aria-hidden="true">&nbsp;&#8599;</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="sample" href="work/medspa/index.html" target="_blank" rel="noopener">
+            <span class="sample__shot"><img src="assets/img/sample-medspa.jpg" width="1200" height="750" alt="MedSpa sample homepage, an oversized serif name over an arched photo" loading="lazy"></span>
+            <span class="sample__tag mono">Medical spa</span>
+            <span class="sample__name">MedSpa</span>
+            <span class="sample__note">Soft rose plaster, arched photography and a treatment menu.</span>
+            <span class="sample__open mono">Open the page<span aria-hidden="true">&nbsp;&#8599;</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="sample" href="work/mobile-detailing/index.html" target="_blank" rel="noopener">
+            <span class="sample__shot"><img src="assets/img/sample-mobile-detailing.jpg" width="1200" height="750" alt="Mobile detailing sample homepage, a black sports car in a dark studio" loading="lazy"></span>
+            <span class="sample__tag mono">Mobile detailing</span>
+            <span class="sample__name">Premium mobile detailing</span>
+            <span class="sample__note">Graphite and bronze, with packages and a before and after slider.</span>
+            <span class="sample__open mono">Open the page<span aria-hidden="true">&nbsp;&#8599;</span></span>
+          </a>
+        </li>
+      </ul>
+      <footer class="samples__foot">
+        <ul class="checks">
+          <li>Custom-built, no templates</li>
+          <li>Instant estimate calculator</li>
+          <li>Tap-to-call, text and Google review flow</li>
+          <li>You own the domain and the files</li>
+        </ul>
+        <div class="samples__cta">
+          <a class="btn btn--copper" href="https://cal.com/israel-colburn-y2vr3o/iscale-intro-call" target="_blank" rel="noopener">Book a call</a>
+          <p class="samples__fine">Sample pages use placeholder photos and details until the owner supplies their own.</p>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="home/main.js?v=7" defer></script>
 </body>
 </html>
