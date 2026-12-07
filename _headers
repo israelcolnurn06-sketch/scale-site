@@ -21,3 +21,6 @@
 
 /*.html
   Cache-Control: public, max-age=300, must-revalidate
+
+/demo/*
+  X-Robots-Tag: noindex, nofollow

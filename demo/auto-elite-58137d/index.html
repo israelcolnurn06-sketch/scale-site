@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Racing+Sans+One&display=swap"><title>Auto Elite Detailings</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--red:#e11d1d;--gold:#ffc61a;--tx:#f5f5f5;--mut:#a8a8a8;--line:#2a2a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0a0a0a;color:var(--tx);font-family:"Arial Narrow",Impact,system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:radial-gradient(ellipse at 50% 40%,#2a2a2a,#0a0a0a 75%);padding:18px 0 22px;text-align:center;border-bottom:3px solid var(--red);box-shadow:0 6px 30px #e11d1d44}.logo{width:100%;max-width:460px;height:auto;display:block;margin:0 auto 12px}
+h1{margin:0 0 14px;color:#fff;text-shadow:0 2px 0 #000,0 0 18px #ffffff22;font:italic 900 clamp(34px,10vw,64px)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:1px}
+h1 span{display:block;color:var(--red);font-size:.55em;text-shadow:0 0 12px #e11d1d66}
+.tag{font:italic 800 22px Impact,sans-serif;margin:10px 0 16px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:10px;border:0;font-size:17px;cursor:pointer;margin:4px}
+.btn.o{background:transparent;border:2px solid #fff}
+.welcome{background:var(--card);border:1px solid var(--red);border-radius:14px;margin:22px 0;padding:20px;text-align:center;font-family:system-ui,sans-serif;font-size:17px;font-weight:700}
+.welcome b{display:block;font:italic 900 24px Impact,sans-serif;color:var(--red);margin-bottom:6px;text-transform:uppercase}
+h2{font:italic 900 28px Impact,sans-serif;text-transform:uppercase;margin:30px 0 4px}
+.sub{color:var(--mut);font-family:system-ui,sans-serif;font-size:14px;margin:0 0 12px}
+.svc{background:var(--card);border:2px solid var(--red);border-radius:14px;padding:14px;margin:12px 0}
+.svc.vip{border-color:var(--gold)}
+.svc h3{margin:0;font:italic 900 21px Impact,sans-serif;text-transform:uppercase}
+.svc.vip h3{color:var(--gold)}
+.svc{background:linear-gradient(180deg,#1b1b1b,#0d0d0d);box-shadow:inset 0 0 0 1px #ffffff10}.svc.vip{box-shadow:inset 0 0 0 1px #ffffff10}
+.stars{color:var(--red);letter-spacing:5px;font-size:14px;margin:2px 0 10px;border-top:1px solid #e11d1d66;padding-top:6px;text-align:center}.vip .stars{color:var(--gold);border-color:#ffc61a66}
+.inc{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.inc li{background:#ffffff0d;border:1px solid #ffffff22;border-radius:20px;padding:5px 11px 5px 8px;font:600 13px system-ui,sans-serif;color:#eee}
+.inc li:before{content:"✦";color:var(--red);margin-right:6px}.vip .inc li:before{color:var(--gold)}
+.inc li.opt{border-style:dashed}.inc li.opt:after{content:" (optional)";color:var(--mut);font-weight:400}
+.pop{width:max-content;max-width:100%;margin:0 auto 8px;background:var(--gold);color:#000;font:italic 900 13px Impact,sans-serif;text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border-radius:20px}
+.svc h3{text-align:center;font-size:24px;text-shadow:0 0 10px #ffffff33}.svc h3{margin-bottom:12px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.size{background:#000;color:var(--tx);border:2px solid var(--line);border-radius:10px;padding:10px 4px;cursor:pointer;font-family:inherit;text-align:center}
+.size small{display:block;font:700 12px system-ui,sans-serif;color:var(--mut);min-height:30px}
+.size b{font:italic 900 26px Impact,sans-serif;color:var(--red)}
+.vip .size b{color:var(--gold)}
+.size.on{background:var(--red);border-color:#fff}
+.vip .size.on{background:#9a7400}
+.svc.dia{border-color:#b9f2ff;box-shadow:inset 0 0 0 1px #ffffff10}
+.svc.dia h3{color:#b9f2ff;text-shadow:0 0 12px #b9f2ff88}
+.dia .inc li{border-color:#b9f2ff44}.dia .inc li:before{color:#b9f2ff}
+.dia .size b{color:#b9f2ff}.dia .size.on{background:#1f8fa8}.dia .size.on b,.dia .size.on small{color:#fff}
+.size.on b,.size.on small{color:#fff}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0 30px;font-family:system-ui,sans-serif}
+.sel{background:#000;border:2px dashed var(--red);border-radius:10px;padding:12px;text-align:center;margin-bottom:14px;font-weight:700}
+label{display:block;font-size:14px;margin:12px 0 4px;color:var(--mut)}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#000;color:#fff;font-size:16px;font-family:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.chk input{width:auto}
+#msg{margin-top:12px;color:#ffb3b3;font-size:14px}
+.done{display:none;text-align:center;padding:10px}
+footer{text-align:center;padding:26px 16px 40px;border-top:1px solid var(--line);color:var(--mut);font-family:system-ui,sans-serif;font-size:14px}
+footer a{color:var(--red);text-decoration:none;font-weight:700}footer a.btn{color:#fff;font-size:16px;padding:11px 20px}
+.logo{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 6px}.photo{display:block;width:100%;max-width:560px;height:auto;margin:6px auto 14px}
+.addons{max-width:430px;margin:26px auto 4px;padding:16px 14px 14px;background:linear-gradient(180deg,#1b1b1b,#0d0d0d);border:2px solid var(--red);border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff10;text-align:center}
+.addons h3{margin:0 0 2px;font:italic 900 24px Impact,sans-serif;text-transform:uppercase;text-shadow:0 0 10px #ffffff33}
+.addons .sub{margin:0 0 12px}
+.ao{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:8px 12px;background:#000;color:var(--tx);border:2px solid var(--line);border-radius:10px;font:600 15px system-ui,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.ao:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ao .bx{flex:none;width:22px;height:22px;border:2px solid #777;border-radius:6px;display:grid;place-items:center;color:transparent;font-size:14px;line-height:1}
+.ao .nm{flex:1}
+.ao .nm small{color:var(--mut);font-weight:500}
+.ao .pr{font:italic 900 20px Impact,sans-serif;color:var(--red)}
+.ao.on{background:#2a0508;border-color:var(--red)}
+.ao.on .bx{background:var(--red);border-color:var(--red);color:#fff}
+#aot{margin:10px 0 0;min-height:1.3em;font:700 15px system-ui,sans-serif}
+#aot b{color:var(--red)}
+@media (prefers-reduced-motion:reduce){.ao{transition:none}}
+.slider{position:relative;overflow:hidden;max-width:460px;margin:12px auto 30px;border:2px solid var(--red);border-radius:12px;background:#000;touch-action:pan-y}
+.track{display:flex;transition:transform .5s ease}
+.slider .g{flex:0 0 100%;margin:0}.slider img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#000a;color:#fff;font:700 28px/1 system-ui,sans-serif;cursor:pointer}
+.pv{left:8px}.nx{right:8px}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:8px;justify-content:center}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#ffffff80;cursor:pointer}.dots button.on{background:var(--red)}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+
+.step{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font:italic 900 19px Impact,sans-serif;text-transform:uppercase;color:#fff}
+.step small{font:600 13px system-ui,sans-serif;color:var(--mut);text-transform:none}
+.sn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:italic 900 16px Impact,sans-serif;flex:none}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.day{flex:0 0 74px;scroll-snap-align:start;display:grid;gap:1px;justify-items:center;padding:9px 4px;background:#000;color:var(--tx);border:2px solid var(--line);border-radius:12px;cursor:pointer;font-family:inherit}
+.day small{font:700 11px system-ui,sans-serif;color:var(--mut);text-transform:uppercase}
+.day b{font:italic 900 26px/1.1 Impact,sans-serif}
+.day i{font:600 11px system-ui,sans-serif;font-style:normal;color:#7ddc8f}
+.day.on{background:var(--red);border-color:#fff}.day.on small,.day.on i{color:#fff}
+.day:disabled{opacity:.4;cursor:not-allowed}.day:disabled i{color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:48px;background:#000;color:#fff;border:2px solid var(--line);border-radius:10px;font:700 15px system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;line-height:1.1}
+.slot:hover:not(:disabled){border-color:var(--red)}
+.slot.on{background:var(--red);border-color:#fff}
+.slot.x{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.slot em{display:block;font:600 10px system-ui,sans-serif;font-style:normal;text-decoration:none;color:var(--mut)}
+.hint{margin:8px 0 0;color:var(--mut);font-size:13px}
+label small{color:#777}
+.day:focus-visible,.slot:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.conf{background:var(--card);border:2px solid #2fbf5a;border-radius:14px;padding:22px 16px;margin:12px 0 22px;text-align:center;font-family:system-ui,sans-serif;outline:none}
+.tick{width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:#2fbf5a;color:#000;display:grid;place-items:center;font:900 30px system-ui}
+.conf h3{margin:0 0 12px;font:italic 900 30px Impact,sans-serif;text-transform:uppercase}
+.sum{display:grid;gap:4px;background:#000;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 auto 12px;max-width:420px}
+.sum b{font:italic 900 20px Impact,sans-serif;text-transform:uppercase;color:var(--gold)}
+.sum span{color:#ddd;font-size:15px}
+.cnote{color:var(--mut);font-size:14px;margin:0 0 14px}
+.cbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.owner{background:#0f0f0f;border:1px dashed #555;border-radius:14px;margin:0 0 30px;font-family:system-ui,sans-serif}
+.owner summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:48px;list-style-position:inside}
+.oin{display:grid;gap:12px;padding:0 14px 14px}
+.ocard{background:#000;border:1px solid var(--line);border-radius:10px;padding:12px}
+.olab{font:italic 900 15px Impact,sans-serif;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.omail{color:var(--mut);font-size:14px}
+.mh{display:grid;gap:2px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}.mh b{color:#fff}.mh span{color:var(--gold);font-size:14px}
+.omail dl{display:grid;grid-template-columns:80px 1fr;gap:4px 8px;margin:0}.omail dt{color:var(--mut)}.omail dd{margin:0;color:#eee}
+.osched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.osched li{display:grid;gap:2px;padding:8px 10px;border-left:3px solid var(--red);background:#111;border-radius:6px;font-size:13px;color:#ccc}.osched li b{color:#fff;font-size:14px}
+.osched li.empty{border-left-color:#444;color:var(--mut)}
+.demobar{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#111e;border-top:1px solid #333;font:600 12px system-ui,sans-serif;color:#bbb;text-align:center}
+.demobar button{background:none;border:1px solid #555;color:#ddd;border-radius:8px;padding:8px 10px;font:600 12px system-ui,sans-serif;cursor:pointer;min-height:36px}
+@media (min-width:620px){.oin{grid-template-columns:1fr 1fr}.slots{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><div class="wrap"><img class="photo" alt="Auto Elite Detailings" src="img/logo.webp"><a class="btn" href="#book">Book Now</a><a class="btn o" href="tel:+15165803961">📞 (516) 580-3961</a></div></header>
+
+<div class="wrap">
+<div class="welcome"><b>Welcome to Auto Elite Detailings</b>
+Hand washed so your vehicle isn't scratched. High quality products used for high quality results.<br>Any questions or a quote? Contact us for FREE!</div>
+
+<h2>Choose Your Service</h2>
+<p class="sub">Tap your vehicle size &amp; price to select it.</p>
+<div id="list"></div>
+
+<section class="addons" aria-labelledby="aoh">
+<h3 id="aoh">Add-Ons</h3>
+<p class="sub">Tap to add to your booking</p>
+<div id="aol"></div>
+<div id="aot" aria-live="polite"></div>
+</section>
+
+<h2 id="book">Book Your Appointment</h2>
+<form id="f" autocomplete="on" novalidate>
+<div class="sel" id="sel">Select a service above 👆</div>
+
+<div class="step"><span class="sn">1</span>Pick a day</div>
+<div class="days" id="days" role="radiogroup" aria-label="Pick a day"></div>
+
+<div class="step"><span class="sn">2</span>Pick a time <small id="dayLabel"></small></div>
+<div class="slots" id="slots" role="radiogroup" aria-label="Pick a time"></div>
+<p class="hint" id="slotHint">Taken and past times are greyed out, so a time can't be booked twice.</p>
+
+<div class="step"><span class="sn">3</span>Your details</div>
+<label for="name">Full name</label><input id="name" required autocomplete="name">
+<div class="row"><div><label for="phone">Phone</label><input id="phone" type="tel" required autocomplete="tel"></div>
+<div><label for="email">Email <small>(for your confirmation)</small></label><input id="email" type="email" autocomplete="email"></div></div>
+<label for="car">Vehicle (year, make, model, color)</label><input id="car" required placeholder="2018 Honda Accord, black">
+<label for="addr">Address where we should come</label><input id="addr" required autocomplete="street-address">
+<label for="notes">Notes (pet hair, stains, gate code…)</label><textarea id="notes" rows="3"></textarea>
+<button class="btn" id="bookBtn" style="width:100%;margin:16px 0 0">Book My Appointment</button>
+<div id="msg" role="alert"></div>
+</form>
+
+<div class="conf" id="conf" hidden tabindex="-1">
+  <div class="tick">✓</div>
+  <h3>You're booked!</h3>
+  <div class="sum" id="confSum"></div>
+  <p class="cnote" id="confNote"></p>
+  <div class="cbtns"><a class="btn" id="ics" download="auto-elite-appointment.ics">📅 Add to my calendar</a><button type="button" class="btn o" id="again">Book another car</button></div>
+</div>
+
+<details class="owner" id="owner">
+  <summary>👀 See what Auto Elite gets with every booking</summary>
+  <div class="oin">
+    <div class="ocard">
+      <div class="olab">New booking email</div>
+      <div id="oMail" class="omail">Book a time above and the email the owner gets will show here.</div>
+    </div>
+    <div class="ocard">
+      <div class="olab">Upcoming schedule</div>
+      <ol id="oSched" class="osched"><li class="empty">No bookings yet.</li></ol>
+    </div>
+  </div>
+</details>
+
+<h2>Our Work</h2>
+<div class="slider" id="sl" aria-roledescription="carousel" aria-label="Our work"><div class="track" id="tr">
+<figure class="g"><img loading="lazy" alt="Red sports car with doors up after a detail" src="img/work-2.webp"></figure>
+<figure class="g"><img loading="lazy" alt="Gray sports car after a detail" src="img/work-3.webp"></figure>
+<figure class="g"><img loading="lazy" alt="Yellow sports car with doors up during a wash" src="img/work-4.webp"></figure>
+<figure class="g"><img loading="lazy" alt="Orange coupe after a detail" src="img/work-5.webp"></figure>
+<figure class="g"><img loading="lazy" alt="Blue convertible after a detail" src="img/work-6.webp"></figure>
+<figure class="g"><img loading="lazy" alt="Blue sports car with doors up after a detail" src="img/work-7.webp"></figure>
+<figure class="g"><img loading="lazy" alt="Clean leather interior after a detail" src="img/work-8.webp"></figure>
+<figure class="g"><img loading="lazy" alt="Polished wheel and shined tire after a detail" src="img/work-9.webp"></figure>
+</div>
+<button type="button" class="nv pv" id="pv" aria-label="Previous photo">‹</button><button type="button" class="nv nx" id="nx" aria-label="Next photo">›</button>
+<div class="dots" id="dt"></div>
+</div>
+</div>
+
+<footer>
+<div>Auto Elite Detailings · Mobile Service · Long Island, NY</div>
+<p>Call or text: <b style="color:var(--tx)">+1 (516) 580-3961</b></p>
+<p><a class="btn" href="tel:+15165803961">📞 Call</a><a class="btn o" href="sms:+15165803961">💬 Text</a></p>
+<p>Instagram <a href="https://instagram.com/detailings.ae">@detailings.ae</a> · TikTok <a href="https://tiktok.com/@auto.elite.detailings">@auto.elite.detailings</a></p>
+</footer>
+
+<div class="demobar"><span>Booking demo by iScale. Bookings stay on this device and nothing is sent.</span><button type="button" id="resetDemo">Reset demo</button></div>
+<script>
+var S=["Sedans & Coupes","SUVs","Big SUVs & Trucks"];
+var D=[
+["Exterior & Interior Premium Wash","Wheels deep clean, hand wash & wax, vacuum interior, wipe down, window cleaning, tire shine",[69,79,89],0,["Sedans & Coupes","SUVs","Large SUVs & Trucks"]],
+["Exterior Premium Wash Only","Wheels deep clean, hand wash & wax, tire shine, window clean",[39,45,49]],
+["Exterior & Interior Full Detail","Full premium package, pre & contact wash, 3 month protectant wax, iron removal, leather conditioner, odor spray",[129,149,169],1,null,"Our most popular"],
+["Exterior Detail Only","Premium package, 3 month protectant wax, pre & contact wash, iron removal",[69,79,89],1],
+["Full Diamond Package","Full detail package, throughout vacuum, interior steaming, higher gloss shine",[199,239,259],2,["Sedans & Coupes","SUVs","Large SUVs & Trucks"]],
+["Full Interior Shampoo","Interior shampoo, odor removal, steaming, extraction, door jambs, trunk, windows clean, wipe down interior surfaces, vacuum interior",[219,249,279]]
+];
+var pick=null,list=document.getElementById("list");
+var AO=[["Pet hair removal",25,1],["Odor spray",5],["3 month protectant wax",25],["Leather conditioner",10],["Iron removal",20],["Engine bay",35],["Odor Removal",20],["Headlights restoration",50,1],["Ceramic wax",10],["Plastic protectant",10]];
+var aon={},aol=document.getElementById("aol");
+AO.forEach(function(a,i){
+ var b=document.createElement("button");b.type="button";b.className="ao";b.setAttribute("aria-pressed","false");b.dataset.i=i;
+ b.innerHTML="<span class='bx'>\u2713</span><span class='nm'>"+a[0]+(a[2]?" <small>(starts at)</small>":"")+"</span><span class='pr'>$"+a[1]+"</span>";
+ aol.appendChild(b);
+});
+function aoSum(){var s=0,p=0,n=[];AO.forEach(function(a,i){if(aon[i]){s+=a[1];if(a[2])p=1;n.push(a[0]+" ($"+a[1]+(a[2]?"+":"")+")")}});return{s:s,p:p,n:n}}
+function addTxt(){var a=aoSum();return a.n.length?"\nAdd-ons: "+a.n.join(", ")+"\nEstimated total: $"+(pick.p+a.s)+((a.p)?"+":""):""}
+function upd(){
+ var a=aoSum(),t=document.getElementById("aot");
+ t.innerHTML=a.n.length?a.n.length+" selected \u00b7 Add-ons: <b>$"+a.s+(a.p?"+":"")+"</b>":"";
+ if(pick){document.getElementById("sel").textContent="\u2714 "+pick.n+" \u2014 "+pick.v+" \u2014 $"+pick.p+(a.n.length?" + add-ons $"+a.s+(a.p?"+":"")+" = $"+(pick.p+a.s)+(a.p?"+":""):"")}
+}
+aol.addEventListener("click",function(e){
+ var b=e.target.closest(".ao");if(!b)return;
+ var i=b.dataset.i;aon[i]=!aon[i];b.classList.toggle("on",!!aon[i]);b.setAttribute("aria-pressed",aon[i]?"true":"false");upd();
+});
+
+D.forEach(function(s,i){
+ var d=document.createElement("div");d.className="svc"+(s[3]==2?" dia":(s[3]?" vip":""));
+ var h=(s[5]?"<div class='pop'>"+s[5]+"</div>":"")+"<h3>"+s[0]+"</h3><ul class='inc'>"+s[1].split(", ").map(function(x){var o=/\(optional\)/.test(x);x=x.replace(" (optional)","");return "<li"+(o?" class='opt'":"")+">"+x.charAt(0).toUpperCase()+x.slice(1)+"</li>"}).join("")+"</ul><div class='sizes'>";
+ s[2].forEach(function(p,j){h+="<button type='button' class='size' data-i='"+i+"' data-j='"+j+"'><small>"+((s[4]||S)[j])+"</small><b>$"+p+"</b></button>"});
+ d.innerHTML=h+"</div>";list.appendChild(d);
+});
+list.addEventListener("click",function(e){
+ var b=e.target.closest(".size");if(!b)return;
+ document.querySelectorAll(".size.on").forEach(function(x){x.classList.remove("on")});
+ b.classList.add("on");
+ var s=D[b.dataset.i],j=+b.dataset.j;
+ pick={n:s[0],v:(s[4]||S)[j],p:s[2][j]};
+ upd();
+ document.getElementById("book").scrollIntoView({behavior:"smooth"});
+});
+(function(){
+ var tr=document.getElementById("tr"),sl=document.getElementById("sl"),dt=document.getElementById("dt");
+ var n=tr.children.length,k=0,tm=null,x0=null;
+ for(var i=0;i<n;i++){(function(i){var d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Photo "+(i+1));d.onclick=function(){go(i);play()};dt.appendChild(d)})(i)}
+ function go(i){k=(i+n)%n;tr.style.transform="translateX(-"+(k*100)+"%)";[].forEach.call(dt.children,function(d,j){d.classList.toggle("on",j==k)})}
+ function play(){clearInterval(tm);if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;tm=setInterval(function(){go(k+1)},4000)}
+ document.getElementById("pv").onclick=function(){go(k-1);play()};
+ document.getElementById("nx").onclick=function(){go(k+1);play()};
+ sl.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;clearInterval(tm)},{passive:true});
+ sl.addEventListener("touchend",function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(k+(d<0?1:-1));x0=null}play()});
+ go(0);play();
+})();
+/* ---------- booking (demo: bookings are kept on this device, nothing is sent) ---------- */
+var HOURS=["8:00 AM","9:00 AM","10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM","7:00 PM"];
+var KEY="ae-demo-bookings",DAYS_AHEAD=14;
+var chosenDay=null,chosenTime=null;
+function loadB(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function saveB(b){try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function hourOf(t){var m=t.match(/(\d+):00 (AM|PM)/),h=+m[1]%12;return m[2]=="PM"?h+12:h}
+function nice(dayIso){var p=dayIso.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}
+function taken(dayIso,t){return loadB().some(function(b){return b.day==dayIso&&b.time==t})}
+function past(dayIso,t){var now=new Date();if(dayIso!=iso(now))return false;return hourOf(t)<=now.getHours()}
+function openCount(dayIso){return HOURS.filter(function(t){return !taken(dayIso,t)&&!past(dayIso,t)}).length}
+
+function renderDays(){
+ var box=document.getElementById("days");box.innerHTML="";
+ var d=new Date();
+ for(var i=0;i<DAYS_AHEAD;i++){
+  var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),di=iso(x),n=openCount(di);
+  var b=document.createElement("button");b.type="button";b.className="day"+(di==chosenDay?" on":"");b.dataset.d=di;
+  b.setAttribute("role","radio");b.setAttribute("aria-checked",di==chosenDay?"true":"false");
+  b.disabled=n==0;
+  b.innerHTML="<small>"+(i==0?"Today":x.toLocaleDateString("en-US",{weekday:"short"}))+"</small><b>"+x.getDate()+"</b><small>"+x.toLocaleDateString("en-US",{month:"short"})+"</small><i>"+(n?n+" open":"Full")+"</i>";
+  box.appendChild(b);
+ }
+ if(!chosenDay){var first=box.querySelector(".day:not([disabled])");if(first){chosenDay=first.dataset.d;first.classList.add("on");first.setAttribute("aria-checked","true")}}
+}
+function renderSlots(){
+ var box=document.getElementById("slots");box.innerHTML="";
+ document.getElementById("dayLabel").textContent=chosenDay?"· "+nice(chosenDay):"";
+ HOURS.forEach(function(t){
+  var b=document.createElement("button");b.type="button";b.className="slot"+(t==chosenTime?" on":"");b.textContent=t;b.dataset.t=t;
+  b.setAttribute("role","radio");b.setAttribute("aria-checked",t==chosenTime?"true":"false");
+  var tk=taken(chosenDay,t),ps=past(chosenDay,t);
+  if(tk||ps){b.disabled=true;b.classList.add("x");b.title=tk?"Already booked":"Time has passed";if(tk)b.innerHTML=t+"<em>Booked</em>"}
+  box.appendChild(b);
+ });
+}
+document.getElementById("days").addEventListener("click",function(e){
+ var b=e.target.closest(".day");if(!b||b.disabled)return;
+ chosenDay=b.dataset.d;chosenTime=null;renderDays();renderSlots();
+});
+document.getElementById("slots").addEventListener("click",function(e){
+ var b=e.target.closest(".slot");if(!b||b.disabled)return;
+ chosenTime=b.dataset.t;renderSlots();
+});
+
+function icsFor(bk){
+ var p=bk.day.split("-"),h=hourOf(bk.time),pad=function(n){return String(n).padStart(2,"0")};
+ var st=p[0]+p[1]+p[2]+"T"+pad(h)+"0000",en=p[0]+p[1]+p[2]+"T"+pad(h+1)+"0000";
+ var esc=function(s){return String(s).replace(/[\\,;]/g,function(c){return "\\"+c}).replace(/\n/g,"\\n")};
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Auto Elite Detailings//Booking//EN","BEGIN:VEVENT","UID:"+bk.id+"@autoelitedetailings","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+st,"DTEND:"+en,"SUMMARY:"+esc("Auto Elite Detailings: "+bk.service),"LOCATION:"+esc(bk.addr),"DESCRIPTION:"+esc(bk.size+", $"+bk.total+(bk.plus?"+":"")+". Mobile service, we come to you. Questions: (516) 580-3961"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function renderOwner(last){
+ var all=loadB().slice().sort(function(a,b){return (a.day+String(hourOf(a.time)).padStart(2,"0")).localeCompare(b.day+String(hourOf(b.time)).padStart(2,"0"))});
+ var ol=document.getElementById("oSched");
+ ol.innerHTML=all.length?all.map(function(b){return "<li><b>"+h(nice(b.day))+", "+h(b.time)+"</b><span>"+h(b.service)+" · "+h(b.size)+" · $"+b.total+(b.plus?"+":"")+"</span><span>"+h(b.name)+" · "+h(b.addr)+"</span></li>"}).join(""):'<li class="empty">No bookings yet.</li>';
+ if(last){
+  document.getElementById("oMail").innerHTML="<div class='mh'><b>New booking: "+h(last.service)+"</b><span>"+h(nice(last.day))+" at "+h(last.time)+"</span></div>"+
+  "<dl><dt>Customer</dt><dd>"+h(last.name)+" · "+h(last.phone)+(last.email?" · "+h(last.email):"")+"</dd><dt>Vehicle</dt><dd>"+h(last.car)+" ("+h(last.size)+")</dd><dt>Address</dt><dd>"+h(last.addr)+"</dd><dt>Total</dt><dd>$"+last.total+(last.plus?"+":"")+(last.addons.length?" incl. "+h(last.addons.join(", ")):"")+"</dd>"+(last.notes?"<dt>Notes</dt><dd>"+h(last.notes)+"</dd>":"")+"</dl>";
+ }
+}
+
+document.getElementById("f").addEventListener("submit",function(e){
+ e.preventDefault();
+ var m=document.getElementById("msg"),g=function(k){return document.getElementById(k).value.trim()};
+ var miss=[];
+ if(!pick)miss.push("a service and vehicle size above");
+ if(!chosenDay||!chosenTime)miss.push("a day and time");
+ [["name","your name"],["phone","your phone"],["car","your vehicle"],["addr","the address"]].forEach(function(k){if(!g(k[0]))miss.push(k[1])});
+ if(g("email")&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g("email")))miss.push("a valid email (or leave it empty)");
+ if(miss.length){m.textContent="Please add "+miss.join(", ")+".";return}
+ if(taken(chosenDay,chosenTime)){m.textContent="Sorry, that time was just booked. Please pick another.";chosenTime=null;renderDays();renderSlots();return}
+ m.textContent="";
+ var a=aoSum();
+ var bk={id:Date.now().toString(36),day:chosenDay,time:chosenTime,service:pick.n,size:pick.v,total:pick.p+a.s,plus:!!a.p,addons:a.n,
+  name:g("name"),phone:g("phone"),email:g("email"),car:g("car"),addr:g("addr"),notes:g("notes")};
+ var all=loadB();all.push(bk);saveB(all);
+ // PRODUCTION: send bk to the booking backend here (saves it, emails the owner and the customer).
+ document.getElementById("confSum").innerHTML="<b>"+h(bk.service)+"</b><span>"+h(bk.size)+" · $"+bk.total+(bk.plus?"+":"")+"</span><span>"+h(nice(bk.day))+" at "+h(bk.time)+"</span><span>"+h(bk.addr)+"</span>";
+ document.getElementById("confNote").textContent=bk.email?"A confirmation email goes to "+bk.email+". We'll see you then!":"We'll see you then! Add an email next time to get a confirmation.";
+ document.getElementById("ics").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(icsFor(bk));
+ document.getElementById("f").hidden=true;var c=document.getElementById("conf");c.hidden=false;c.focus();c.scrollIntoView({behavior:"smooth",block:"start"});
+ renderOwner(bk);
+});
+document.getElementById("again").addEventListener("click",function(){
+ ["name","phone","email","car","addr","notes"].forEach(function(k){document.getElementById(k).value=""});
+ chosenTime=null;renderDays();renderSlots();
+ document.getElementById("conf").hidden=true;document.getElementById("f").hidden=false;
+ document.getElementById("list").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("resetDemo").addEventListener("click",function(){
+ if(!confirm("Clear all demo bookings on this device?"))return;
+ saveB([]);chosenDay=null;chosenTime=null;renderDays();renderSlots();renderOwner(null);
+ document.getElementById("oMail").textContent="Book a time above and the email the owner gets will show here.";
+});
+renderDays();renderSlots();renderOwner(null);
+
+</script>
+</body></html>
+
