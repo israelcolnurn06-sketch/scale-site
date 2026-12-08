@@ -340,7 +340,7 @@ document.getElementById("f").addEventListener("submit",function(e){
  var all=loadB();all.push(bk);saveB(all);
  // PRODUCTION: send bk to the booking backend here (saves it, emails the owner and the customer).
  document.getElementById("confSum").innerHTML="<b>"+h(bk.service)+"</b><span>"+h(bk.size)+" · $"+bk.total+(bk.plus?"+":"")+"</span><span>"+h(nice(bk.day))+" at "+h(bk.time)+"</span><span>"+h(bk.addr)+"</span>";
- document.getElementById("confNote").textContent=bk.email?"A confirmation email goes to "+bk.email+". We'll see you then!":"We'll see you then! Add an email next time to get a confirmation.";
+ document.getElementById("confNote").textContent=bk.email?"Demo: nothing was sent. On the live site, a confirmation email would go to "+bk.email+" and you would get the booking by email.":"Demo: nothing was sent. On the live site, you would get this booking by email, and customers who add an email get a confirmation.";
  document.getElementById("ics").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(icsFor(bk));
  document.getElementById("f").hidden=true;var c=document.getElementById("conf");c.hidden=false;c.focus();c.scrollIntoView({behavior:"smooth",block:"start"});
  renderOwner(bk);
