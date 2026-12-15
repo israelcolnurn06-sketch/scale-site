@@ -19,4 +19,4 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-Sitemap: https://www.iscalemktg.com/sitemap.xml
+Sitemap: https://www.israelcolburnmktg.com/sitemap.xml
