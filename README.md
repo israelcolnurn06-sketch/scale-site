@@ -11,6 +11,25 @@ GitHub remote already configured, so it can be edited and pushed directly
 from here. Live deploy pipeline: edit here -> `git commit` -> `git push` ->
 Cloudflare Worker auto-deploys within about a minute.
 
+## Domain (moved 2026-12-15, replaces the older domain notes below)
+
+The site now lives at **`https://www.israelcolburnmktg.com`**. The brand name "iScale" is unchanged; only
+the domain moved. `israelcolburnmktg.com` is registered at Cloudflare Registrar, in the same Cloudflare
+account as `iscalemktg.com`.
+
+- `www.israelcolburnmktg.com` is attached to the `scale-site` Worker as a **route**
+  (`www.israelcolburnmktg.com/*`, the `/*` is required). Do not delete it.
+- `israelcolburnmktg.com` (no www) is a Worker Custom Domain, and a Redirect Rule sends it to `www`.
+- `iscalemktg.com` stays registered (renewal still at GoDaddy; DNS already on Cloudflare). Two Redirect Rules
+  (one for `iscalemktg.com`, one for `www.iscalemktg.com`, both matching on `http.host`) send every request to
+  the same path on `https://www.israelcolburnmktg.com` with a 301, keeping the query string. This keeps old
+  links working, including the Auto Elite demo link `/demo/auto-elite-58137d/`.
+- Canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt` use the new domain.
+- Outbound cold email stays on `mail.iscalemktg.com`, on purpose, so the domain carrying the owner's name is
+  never used for bulk sending.
+- Still to do: Google Search Console (add the new property, submit the sitemap, Change of address from the
+  old property).
+
 ## Current status (as of 2026-08-08)
 
 **Live and working:**
