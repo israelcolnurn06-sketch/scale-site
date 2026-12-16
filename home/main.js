@@ -1,4 +1,4 @@
-/* iScale Marketing premium site. Dependency-free. */
+/* Colburn Marketing premium site. Dependency-free. */
 (function () {
   var doc = document.documentElement;
   doc.classList.add('js');

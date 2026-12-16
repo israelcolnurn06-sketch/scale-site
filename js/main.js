@@ -1,4 +1,4 @@
-// Iscale: shared site behavior. No build step, no frameworks.
+// Colburn Marketing: shared site behavior. No build step, no frameworks.
 (function () {
   'use strict';
 

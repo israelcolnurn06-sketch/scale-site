@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0C0A1E"/>
+  <g transform="translate(256 256) scale(1.15) translate(-256 -256)">
+  <title>Colburn Marketing</title>
+  <defs>
+    <filter id="cm-outer" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="cm-inner" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="cm-dot" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="cm-clip"><rect x="80.5" y="80.5" width="351" height="351" rx="85.5"/></clipPath>
+  </defs>
+  
+  <rect x="76.0" y="76.0" width="360" height="360" rx="90" fill="none" stroke="#F3EEE2" stroke-width="18" opacity="0.55" filter="url(#cm-outer)"/>
+  <rect x="76.0" y="76.0" width="360" height="360" rx="90" fill="#0C0A1E"/>
+  <g clip-path="url(#cm-clip)">
+    <rect x="76.0" y="76.0" width="360" height="360" rx="90" fill="none" stroke="#F3EEE2" stroke-width="27" opacity="0.35" filter="url(#cm-inner)"/>
+  </g>
+  <rect x="76.0" y="76.0" width="360" height="360" rx="90" fill="none" stroke="#F3EEE2" stroke-width="9"/>
+  <path fill="#F3EEE2" d="M177.35000000000002 310.6Q157.85000000000002 310.6 146.45000000000002 299.725Q135.05 288.85 135.05 268.6V243.4Q135.05 223.15 146.45000000000002 212.275Q157.85000000000002 201.4 177.35000000000002 201.4Q196.7 201.4 207.275 211.97500000000002Q217.85000000000002 222.55 217.85000000000002 241.0V241.9H198.35000000000002V240.4Q198.35000000000002 231.10000000000002 193.175 225.10000000000002Q188.0 219.10000000000002 177.35000000000002 219.10000000000002Q166.85000000000002 219.10000000000002 160.85000000000002 225.55Q154.85000000000002 232.0 154.85000000000002 243.10000000000002V268.9Q154.85000000000002 279.85 160.85000000000002 286.375Q166.85000000000002 292.9 177.35000000000002 292.9Q188.0 292.9 193.175 286.825Q198.35000000000002 280.75 198.35000000000002 271.6V268.9H217.85000000000002V271.0Q217.85000000000002 289.45 207.275 300.025Q196.7 310.6 177.35000000000002 310.6ZM230.05 308.5V203.5H266.8L284.95 295.0H287.65L305.8 203.5H342.55V308.5H323.35V218.05H320.65L302.65 308.5H269.95L251.95 218.05H249.25V308.5Z"/>
+  <rect x="358.45" y="282.50" width="26" height="26" rx="5" fill="#E2B45A" filter="url(#cm-dot)"/></g>
+</svg>
