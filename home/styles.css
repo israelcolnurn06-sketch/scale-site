@@ -442,3 +442,44 @@ html.samples-lock { overflow: hidden; }
 .nav__logo { display: block; height: 42px; width: auto; }
 .foot__logo { display: block; height: 38px; width: auto; }
 @media (max-width: 640px) { .nav__logo { height: 36px; } }
+
+/* ---------- Roofing homepage additions (2026-12-18) ---------- */
+.demo { background: var(--ink-2); border-top: 1px solid var(--ink-line); border-bottom: 1px solid var(--ink-line); padding: clamp(80px, 12vh, 150px) var(--gutter); }
+.demo__in { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.demo__text { color: var(--bone-3); font-weight: 300; font-size: 1.125rem; max-width: 46ch; margin: 1.6rem 0 1.4rem; }
+.demo__rules { display: grid; gap: .6rem; color: var(--mute); font-size: .9375rem; max-width: 46ch; }
+.demo__rules li { padding-left: 1.2rem; position: relative; }
+.demo__rules li::before { content: ""; position: absolute; left: 0; top: .72em; width: .5rem; height: 1px; background: var(--copper); }
+.demo__card { border: 1px solid var(--copper-deep); background: linear-gradient(180deg, #171313, var(--ink)); padding: clamp(32px, 4vw, 52px) clamp(24px, 3vw, 44px); display: grid; gap: 1rem; justify-items: center; text-align: center; box-shadow: 0 60px 100px -50px rgba(226,180,90,.3); }
+.demo__k { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--copper-2); }
+.demo__num { font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 4.6vw, 3.6rem); letter-spacing: -.02em; line-height: 1.05; color: var(--bone); text-decoration: none; }
+.demo__num:hover { color: var(--copper-2); }
+.demo__fine { color: var(--mute); font-size: .875rem; max-width: 34ch; }
+.demo__btn { margin-top: .4rem; }
+
+.test { padding: clamp(100px, 14vh, 190px) var(--gutter); border-top: 1px solid var(--ink-line); }
+.test__in { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.test__body p { color: var(--bone-3); font-weight: 300; font-size: 1.125rem; max-width: 48ch; }
+.test__body p + p { margin-top: 1rem; }
+.test__body .btn { margin-top: 1.8rem; }
+.test__body .test__fine { margin-top: 1rem; color: var(--mute); font-size: .875rem; }
+
+.site__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.tiers--single { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.tier__note { color: var(--mute); font-size: .8125rem; margin-top: .4rem; }
+
+.faq { padding: clamp(100px, 14vh, 190px) var(--gutter); border-top: 1px solid var(--ink-line); }
+.faq__in { max-width: 920px; margin: 0 auto; }
+.faq__list { margin-top: clamp(32px, 5vh, 56px); border-top: 1px solid var(--ink-line); }
+.faq details { border-bottom: 1px solid var(--ink-line); padding: 1.4rem 0; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1.4rem; font-family: var(--serif); font-weight: 300; font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -.01em; color: var(--bone); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--copper); font-size: 1.6rem; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin-top: .9rem; color: var(--bone-3); font-weight: 300; max-width: 62ch; }
+.faq summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .demo__in, .test__in { grid-template-columns: minmax(0, 1fr); }
+}
