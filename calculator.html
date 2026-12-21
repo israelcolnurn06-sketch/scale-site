@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What your missed calls cost you | Colburn Marketing</title>
+  <meta name="description" content="A simple calculator for roofing companies. Enter your own job size, close rate and missed calls to see how many extra jobs it takes for call answering to pay for itself.">
+  <meta name="theme-color" content="#0C0A1E">
+  <link rel="canonical" href="https://www.israelcolburnmktg.com/calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Colburn Marketing">
+  <meta property="og:url" content="https://www.israelcolburnmktg.com/calculator">
+  <meta property="og:title" content="What your missed calls cost you | Colburn Marketing">
+  <meta property="og:description" content="Enter your own numbers and see what missed calls cost a roofing company, and how many extra jobs it takes to cover the fee.">
+  <meta property="og:image" content="https://www.israelcolburnmktg.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=5" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=5">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home/styles.css?v=28">
+  <link rel="stylesheet" href="home/pages.css?v=4">
+  <style>
+    .calc { padding: 0 var(--gutter) clamp(80px, 12vh, 150px); }
+    .calc__in { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+    .calc__panel { border: 1px solid var(--ink-line); background: var(--ink-2); padding: clamp(24px, 3vw, 40px); }
+    .calc__panel h2 { font-family: var(--serif); font-weight: 300; font-size: 1.6rem; letter-spacing: -.01em; margin-bottom: 1.4rem; }
+    .cf { margin-bottom: 1.6rem; }
+    .cf__row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .55rem; }
+    .cf label { font-weight: 500; font-size: .9375rem; color: var(--bone); }
+    .cf__val { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--mono); font-size: 1rem; color: var(--copper-2); }
+    .cf__val input { width: 6.4rem; text-align: right; font: 400 1rem/1.2 var(--mono); color: var(--copper-2); background: rgba(243, 238, 226, .05); border: 1px solid var(--ink-line); border-radius: 2px; padding: .4rem .5rem; }
+    .cf__val input:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 3px rgba(226, 180, 90, .22); }
+    .cf input[type="range"] { width: 100%; accent-color: var(--copper); height: 1.4rem; cursor: pointer; }
+    .cf__help { color: var(--mute); font-size: .8125rem; margin-top: .35rem; max-width: 52ch; }
+    .presets { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+    .presets button { font: 500 .8125rem/1 var(--sans); color: var(--bone-3); background: transparent; border: 1px solid var(--ink-line); padding: .5rem .8rem; cursor: pointer; border-radius: 2px; }
+    .presets button:hover, .presets button.is-on { border-color: var(--copper); color: var(--copper-2); }
+    .calc__sticky { position: sticky; top: 96px; display: grid; gap: 1rem; }
+    .res { border: 1px solid var(--copper-deep); background: linear-gradient(180deg, #171313, var(--ink)); padding: clamp(24px, 3vw, 40px); box-shadow: 0 60px 100px -50px rgba(226, 180, 90, .3); }
+    .res__k { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--copper-2); }
+    .res__big { font-family: var(--serif); font-weight: 300; font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.03em; margin: .5rem 0 .3rem; }
+    .res__big.neg { color: var(--mute); }
+    .res__sub { color: var(--bone-3); font-weight: 300; }
+    .res__list { margin-top: 1.6rem; border-top: 1px solid var(--ink-line); }
+    .res__row { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--ink-line); }
+    .res__row span:first-child { color: var(--bone-3); font-weight: 300; }
+    .res__row b { font-family: var(--mono); font-weight: 500; color: var(--bone); white-space: nowrap; }
+    .res__row.is-key b { color: var(--copper-2); }
+    .res__line { margin-top: 1.4rem; color: var(--bone); font-size: 1.0625rem; line-height: 1.5; }
+    .res__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+    .calc__fine { color: var(--mute); font-size: .8125rem; line-height: 1.5; max-width: 62ch; }
+    .copied { color: var(--copper-2); font-size: .8125rem; align-self: center; opacity: 0; transition: opacity .3s; }
+    .copied.is-on { opacity: 1; }
+    @media (max-width: 960px) { .calc__in { grid-template-columns: minmax(0, 1fr); } .calc__sticky { position: static; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i data-progress></i></div>
+
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="index.html" aria-label="Colburn Marketing, home"><img class="nav__logo" src="/assets/colburn-logo.svg" alt="" width="126" height="45"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html#demo">Hear it</a>
+      <a href="index.html#system">How it works</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#offer">The offer</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="nav__cta" href="https://cal.com/israel-colburn-y2vr3o/colburn-intro-call" target="_blank" rel="noopener">Book a call<span aria-hidden="true">&nbsp;&rarr;</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu" data-menu><span></span><span></span><span class="sr">Menu</span></button>
+  </header>
+  <div class="mmenu" id="mmenu" hidden>
+    <a href="index.html#demo">Hear it</a>
+    <a href="index.html#system">How it works</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#offer">The offer</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn--copper" href="https://cal.com/israel-colburn-y2vr3o/colburn-intro-call" target="_blank" rel="noopener">Book a 20-minute call</a>
+    <a class="mmenu__mail" href="mailto:iscalemarketing@gmail.com">iscalemarketing@gmail.com</a>
+  </div>
+
+  <main id="main">
+    <section class="phero">
+      <canvas class="field" data-field aria-hidden="true"></canvas>
+      <div class="phero__in">
+        <p class="label reveal">Calculator</p>
+        <h1 class="display phero__title reveal">What your missed calls <em>cost you.</em></h1>
+        <p class="phero__lede reveal">Put in your own numbers. This shows roughly how much work walks away when calls go unanswered, and how many extra jobs it would take to earn a 5x return on the fee. The starting numbers are examples, so change every one to match your business.</p>
+      </div>
+    </section>
+
+    <section class="calc">
+      <div class="calc__in">
+        <form class="calc__panel" id="calc" onsubmit="return false" novalidate>
+          <h2>Your numbers</h2>
+
+          <div class="cf">
+            <div class="cf__row"><label for="v">Average job value</label><span class="cf__val">$<input id="v" type="number" inputmode="numeric" min="0" step="500"></span></div>
+            <input type="range" id="v_r" min="1000" max="40000" step="500" aria-label="Average job value">
+            <p class="cf__help">What a typical roof brings in, before costs.</p>
+          </div>
+
+          <div class="cf">
+            <div class="cf__row"><label for="m">Profit you keep per job</label><span class="cf__val"><input id="m" type="number" inputmode="numeric" min="0" max="100" step="1">%</span></div>
+            <input type="range" id="m_r" min="5" max="60" step="1" aria-label="Profit you keep per job">
+            <div class="presets" role="group" aria-label="Profit presets">
+              <button type="button" data-m="15">Conservative, 15%</button>
+              <button type="button" data-m="30">After materials and labor, 30%</button>
+            </div>
+            <p class="cf__help">Use a lower number if you want to count overhead like trucks, insurance and the office. These presets are rough, so use your own number.</p>
+          </div>
+
+          <div class="cf">
+            <div class="cf__row"><label for="c">Calls you miss each week</label><span class="cf__val"><input id="c" type="number" inputmode="numeric" min="0" step="1"></span></div>
+            <input type="range" id="c_r" min="0" max="40" step="1" aria-label="Calls you miss each week">
+            <p class="cf__help">On the roof, after hours, on another call. A guess is fine.</p>
+          </div>
+
+          <div class="cf">
+            <div class="cf__row"><label for="l">Of those, real roofing leads</label><span class="cf__val"><input id="l" type="number" inputmode="numeric" min="0" max="100" step="1">%</span></div>
+            <input type="range" id="l_r" min="0" max="100" step="5" aria-label="Share that are real leads">
+            <p class="cf__help">The rest are wrong numbers, sales calls, suppliers and existing customers.</p>
+          </div>
+
+          <div class="cf">
+            <div class="cf__row"><label for="b">Of those leads, estimates booked if answered</label><span class="cf__val"><input id="b" type="number" inputmode="numeric" min="0" max="100" step="1">%</span></div>
+            <input type="range" id="b_r" min="0" max="100" step="5" aria-label="Share booked as estimates">
+          </div>
+
+          <div class="cf">
+            <div class="cf__row"><label for="w">Of those estimates, jobs you win</label><span class="cf__val"><input id="w" type="number" inputmode="numeric" min="0" max="100" step="1">%</span></div>
+            <input type="range" id="w_r" min="0" max="100" step="5" aria-label="Close rate">
+            <p class="cf__help">Your normal close rate on estimates.</p>
+          </div>
+
+          <div class="cf">
+            <div class="cf__row"><label for="f">Monthly fee</label><span class="cf__val">$<input id="f" type="number" inputmode="numeric" min="0" step="100"></span></div>
+            <p class="cf__help">The launch pilot is $1,000 for the first 30 days, then $2,000 a month. This uses the monthly amount.</p>
+          </div>
+
+          <div class="cf" style="margin-bottom:0">
+            <div class="cf__row"><label for="g">Return you want on the fee</label><span class="cf__val"><input id="g" type="number" inputmode="decimal" min="0" step="0.5">x</span></div>
+            <input type="range" id="g_r" min="1" max="10" step="0.5" aria-label="Target return on the fee">
+            <p class="cf__help">5x means you earn $5 in profit for every $1 of fee. It is measured on profit, not revenue.</p>
+          </div>
+        </form>
+
+        <aside class="calc__sticky" aria-live="polite">
+          <div class="res">
+            <p class="res__k">Work you may be missing each month</p>
+            <div class="res__big" id="r_lostrev">$0</div>
+            <p class="res__sub" id="r_lostrev_sub"></p>
+            <div class="res__list">
+              <div class="res__row"><span>Missed calls a month</span><b id="r_calls">0</b></div>
+              <div class="res__row"><span>Real leads in those calls</span><b id="r_leads">0</b></div>
+              <div class="res__row"><span>Estimates you would have booked</span><b id="r_est">0</b></div>
+              <div class="res__row"><span>Jobs you are losing a month</span><b id="r_jobs">0</b></div>
+              <div class="res__row is-key"><span>Profit you are losing a month</span><b id="r_profit">$0</b></div>
+              <div class="res__row is-key"><span>Profit you are losing a year</span><b id="r_year">$0</b></div>
+              <div class="res__row"><span>Monthly fee</span><b id="r_fee">$0</b></div>
+              <div class="res__row"><span>Return on the fee at these numbers</span><b id="r_roi">0x</b></div>
+              <div class="res__row is-key"><span id="r_gl">Extra jobs a month for the return you want</span><b id="r_need">0</b></div>
+            </div>
+            <p class="res__line" id="r_line"></p>
+            <div class="res__actions">
+              <a class="btn btn--copper" href="https://cal.com/israel-colburn-y2vr3o/colburn-intro-call" target="_blank" rel="noopener" data-magnet>Book a call<span aria-hidden="true">&nbsp;&rarr;</span></a>
+              <button class="btn btn--line" type="button" id="copy">Copy link with my numbers</button>
+              <span class="copied" id="copied" role="status">Link copied</span>
+            </div>
+          </div>
+          <p class="calc__fine">This is an estimate based only on the numbers you enter. It shows what a return would take, and it is not a promise of results. Missed calls don't all turn into booked estimates, and estimates don't all turn into jobs. If you want to hear how a call is handled, call the demo line at <a href="tel:+17274968067">(727) 496-8067</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__brand"><img class="foot__logo" src="/assets/colburn-logo.svg" alt="Colburn Marketing" width="112" height="40"></div>
+    <p class="foot__line">AI phone answering, websites and ads for roofing companies. Serving the East Coast: ME, NH, MA, RI, CT, NY, NJ, DE, MD, VA, NC, SC, GA and FL.</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://cal.com/israel-colburn-y2vr3o/colburn-intro-call" target="_blank" rel="noopener">Book a call</a>
+    </nav>
+    <p class="foot__copy mono">&copy; <span data-year>2026</span> Colburn Marketing &middot; <a href="mailto:iscalemarketing@gmail.com">iscalemarketing@gmail.com</a></p>
+  </footer>
+
+  <script src="home/main.js?v=7" defer></script>
+  <script>
+  /*CALC*/
+  function calc(i) {
+    var WEEKS = 52 / 12;
+    var calls = i.c * WEEKS;
+    var leads = calls * (i.l / 100);
+    var est = leads * (i.b / 100);
+    var jobs = est * (i.w / 100);
+    var rev = jobs * i.v;
+    var perJob = i.v * (i.m / 100);
+    var profit = jobs * perJob;
+    var roi = i.f > 0 ? profit / i.f : Infinity;
+    var need = perJob > 0 ? (i.g * i.f) / perJob : Infinity;
+    return { calls: calls, leads: leads, est: est, jobs: jobs, rev: rev, profit: profit, year: profit * 12, roi: roi, need: need, perJob: perJob };
+  }
+  /*END*/
+  (function () {
+    var D = { v: 10000, m: 30, c: 5, l: 50, b: 60, w: 25, f: 2000, g: 5 };
+    var keys = Object.keys(D);
+    var st = {};
+    var q = new URLSearchParams(location.search);
+    keys.forEach(function (k) { var n = parseFloat(q.get(k)); st[k] = isFinite(n) && n >= 0 ? n : D[k]; });
+    ['l', 'b', 'w', 'm'].forEach(function (k) { if (st[k] > 100) st[k] = 100; });
+    if (st.g > 20) st.g = 20;
+
+    function $(id) { return document.getElementById(id); }
+    function money(n) { return (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US'); }
+    function num1(n) { return (Math.round(n * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 1 }); }
+
+    function render() {
+      var r = calc(st);
+      var g = Math.round(st.g * 10) / 10;
+      $('r_lostrev').textContent = money(r.rev);
+      $('r_lostrev_sub').textContent = r.rev > 0 ? 'in job revenue, about ' + money(r.rev * 12) + ' a year, from calls that go unanswered' : 'Enter your numbers to see what is being missed.';
+      $('r_calls').textContent = num1(r.calls);
+      $('r_leads').textContent = num1(r.leads);
+      $('r_est').textContent = num1(r.est);
+      $('r_jobs').textContent = num1(r.jobs);
+      $('r_profit').textContent = money(r.profit);
+      $('r_year').textContent = money(r.year);
+      $('r_fee').textContent = money(st.f);
+      $('r_roi').textContent = isFinite(r.roi) ? num1(r.roi) + 'x' : 'n/a';
+      $('r_gl').textContent = 'Extra jobs a month for ' + num1(g) + 'x on the fee';
+      $('r_need').textContent = isFinite(r.need) ? num1(r.need) + (r.need === 1 ? ' job' : ' jobs') : 'n/a';
+      $('r_lostrev').classList.toggle('neg', r.rev === 0);
+      var line;
+      if (!isFinite(r.need)) line = 'Enter a job value and a profit percentage to see how many jobs a ' + num1(g) + 'x return would take.';
+      else if (r.jobs >= r.need) line = 'To earn ' + num1(g) + 'x the fee in profit, it takes ' + num1(r.need) + (r.need === 1 ? ' extra job' : ' extra jobs') + ' a month. At your numbers you are losing about ' + num1(r.jobs) + ', so the calls you miss are worth more than that.';
+      else line = 'To earn ' + num1(g) + 'x the fee in profit, it takes ' + num1(r.need) + (r.need === 1 ? ' extra job' : ' extra jobs') + ' a month. At your numbers you are losing about ' + num1(r.jobs) + ', so missed calls alone would not get you there. Check your numbers, or follow-up and ads would need to make up the rest.';
+      $('r_line').textContent = line;
+      document.querySelectorAll('.presets button').forEach(function (b) { b.classList.toggle('is-on', +b.getAttribute('data-m') === st.m); });
+      var p = new URLSearchParams();
+      keys.forEach(function (k) { p.set(k, st[k]); });
+      try { history.replaceState(null, '', '?' + p.toString()); } catch (e) {}
+    }
+
+    function setVal(k, val, fromRange) {
+      var n = parseFloat(val);
+      if (!isFinite(n) || n < 0) n = 0;
+      st[k] = n;
+      if (k !== 'f') { var rng = $(k + '_r'); if (rng && !fromRange) rng.value = n; }
+      var inp = $(k);
+      if (inp && document.activeElement !== inp) inp.value = n;
+      render();
+    }
+
+    keys.forEach(function (k) {
+      var inp = $(k);
+      inp.value = st[k];
+      inp.addEventListener('input', function () { setVal(k, inp.value, false); });
+      var rng = $(k + '_r');
+      if (rng) { rng.value = st[k]; rng.addEventListener('input', function () { inp.value = rng.value; setVal(k, rng.value, true); }); }
+    });
+    document.querySelectorAll('.presets button').forEach(function (b) {
+      b.addEventListener('click', function () { var n = +b.getAttribute('data-m'); $('m').value = n; setVal('m', n, false); });
+    });
+    $('copy').addEventListener('click', function () {
+      var done = function () { var c = $('copied'); c.classList.add('is-on'); setTimeout(function () { c.classList.remove('is-on'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done); else done();
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
